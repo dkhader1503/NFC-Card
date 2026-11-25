@@ -1,0 +1,39 @@
+/* A quiet contact stage over a moving field of light. */
+.contact-stage{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100svh;min-height:max(820px,100svh);padding:150px var(--pad) 36px;overflow:hidden;background:#050506;scroll-margin-top:-85px}
+.contact-stage:before{content:'';position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 10% 48%,#6c2f8133,transparent 55%),radial-gradient(ellipse at 88% 78%,#b0461530,transparent 45%)}
+.contact-stage:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#08090b 0%,transparent 18%,transparent 76%,#050506c9 100%)}
+#contact-field{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.contact-center{width:100%;margin:auto;display:flex;flex-direction:column;align-items:center;padding:62px 0 112px}
+.contact-title-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.availability{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;font-size:clamp(.875rem,1.35vw,1.125rem);font-weight:600;letter-spacing:.12em;line-height:1.6;text-transform:uppercase;color:#e8e7ec;text-shadow:0 2px 18px #000;margin:0 0 65px;max-width:750px}
+.availability i{display:block;flex:none;width:11px;height:11px;border-radius:50%;background:#95e5a2;box-shadow:0 0 0 4px #6bb87935,0 0 18px #6bb87938}
+.contact-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:min(100%,740px);padding:23px;border:1px solid #ffffff10;border-radius:30px;background:radial-gradient(circle,#ffffff0a 1.6px,transparent 1.9px) 0 0/12px 12px,linear-gradient(135deg,#29292bd9,#161618ed 50%,#1d1c1ed9);box-shadow:inset 0 1px 1px #ffffff10,inset 0 -1px 1px #ffffff06,0 25px 70px #0009;backdrop-filter:blur(8px)}
+.contact-key{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:25px;aspect-ratio:1;isolation:isolate;padding:27px 22px 22px;border:1px solid #ffffff0c;border-radius:22px;background:linear-gradient(145deg,#444446,#28282a 53%,#1e1e20);box-shadow:0 6px 3px #0007,0 12px 16px #0006,inset 0 1px 2px #ffffff1f,inset 0 -2px 2px #0007;transform:translateY(0);transition:transform .24s,box-shadow .24s,border-color .24s}
+.contact-key:before{content:'';position:absolute;inset:9px 8px 6px;z-index:-1;border-radius:16px;background:linear-gradient(135deg,#303032,#242426 80%);box-shadow:inset 1px 2px 4px #0004,inset -1px -1px 2px #ffffff05}
+.contact-key svg{width:25px;height:25px;stroke:#a9a8ae;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .24s,filter .24s}
+.contact-key span{font-size:1.0625rem;font-weight:600;letter-spacing:-.025em;line-height:1.3;color:#e7e6e9}
+.contact-key:hover,.contact-key:focus-visible{transform:translateY(-6px);border-color:#c78b694f;box-shadow:0 11px 4px #0006,0 18px 25px #0007,0 0 26px #c0794b12,inset 0 1px 2px #ffffff30}
+.contact-key:hover svg,.contact-key:focus-visible svg{stroke:#e7a980;filter:drop-shadow(0 0 8px #d5906944)}
+.contact-key:active{transform:translateY(3px);box-shadow:0 2px 2px #0008,inset 0 1px 2px #ffffff15}
+.end-footer{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:35px;width:100%;padding:0;border:0;font-size:.875rem;color:#9c9ba3}
+.end-identity{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.end-email{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.end-email>a{font-size:clamp(1rem,1.7vw,1.5rem);color:#e2e0e5;font-weight:600;letter-spacing:-.025em;line-height:1.4}
+.end-email>a:hover{color:#f1b48e}
+.end-email .copy-email{margin:0;border:0;border-radius:8px;padding:8px;font-size:.875rem;line-height:1;width:34px;height:34px;color:#98959f;transition:color .2s,background .2s}
+.copy-email svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.end-email .copy-email:hover{color:#fff;background:#ffffff10}
+.end-identity p{font-size:.8125rem;line-height:1.6;color:#8f8d98}
+.end-actions{display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.end-downloads{display:flex;gap:24px;flex-wrap:wrap}
+.end-downloads a{font-size:.875rem;color:#b5b1bc;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff25}
+.end-downloads a:hover{color:#fff;text-decoration-color:#ce9876}
+.end-utility{display:flex;gap:24px;align-items:center}
+.end-utility>a,.footer-motion{font-size:.8125rem;color:#97939e;line-height:1.4}
+.footer-motion{display:flex;align-items:center;gap:9px;padding:8px 0}
+.footer-motion:before{content:'';width:8px;height:10px;border-left:2px solid;border-right:2px solid;display:block}
+.footer-motion[aria-pressed=true]:before{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.footer-motion:hover,.end-utility>a:hover{color:#fff}
+@media(max-width:1000px){.contact-dock{gap:14px;padding:19px}.contact-key{padding:25px 19px 20px;border-radius:19px}.end-footer{gap:25px}.end-downloads{gap:18px}.end-utility{gap:18px}}
+@media(max-width:700px){.contact-stage{min-height:max(840px,100svh);padding:100px 24px 27px}.contact-center{padding:65px 0 76px}.availability{font-size:.875rem;letter-spacing:.09em;line-height:1.7;gap:12px;margin-bottom:38px;max-width:320px}.availability i{width:9px;height:9px}.contact-dock{width:min(100%,356px);grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px;border-radius:27px}.contact-key{aspect-ratio:1.06;padding:25px 20px 20px;border-radius:19px;gap:20px}.contact-key span{font-size:1rem}.contact-key svg{width:23px;height:23px}.end-footer{flex-direction:column;align-items:flex-start;gap:26px}.end-email>a{font-size:1.125rem}.end-identity{gap:4px}.end-actions{width:100%;align-items:flex-start;gap:12px}.end-downloads{gap:24px}.end-utility{width:100%;justify-content:space-between}.end-utility>a{margin:0}.end-footer .end-actions{display:flex}.end-identity p{font-size:.8125rem}}
+@media(prefers-reduced-motion:reduce){.footer-motion{display:none}.contact-key:hover,.contact-key:focus-visible{transform:none}}

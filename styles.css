@@ -42,3 +42,37 @@ body{overflow-x:clip}
 
 .project-cover video{width:100%;max-height:650px;display:block;background:#191c22}
 .steering-presentation{padding:32px var(--pad) 56px}.steering-presentation h3{margin-bottom:16px}.steering-presentation select{font:inherit;color:inherit;background:#191c22;padding:.5rem}.steering-presentation img{display:block;width:100%;max-height:72vh;object-fit:contain;margin:18px 0;background:#191c22}
+/* The portrait build footage shares the same caption baseline as the RC car. */
+.pcb-tile{position:relative;display:grid;grid-column:span 5;min-width:0}
+.pcb-tile .pcb-card{display:flex;grid-column:1/-1;flex-direction:column;width:100%;min-height:0;background:#121416}
+.pcb-tile .pcb-card:after{display:none}
+.pcb-frame{position:relative;display:block;flex:1;width:100%;min-height:180px;overflow:hidden;background:#131c20}
+.pcb-frame:before{content:"";position:absolute;inset:-18px;background:linear-gradient(#071015a8,#071015c9),url("assets/led-chaser-cover.webp") center/cover;filter:blur(16px)}
+.pcb-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pcb-card .project-caption{position:static;padding:16px 62px 20px 24px;gap:4px}
+.pcb-card .project-caption strong{font-size:clamp(24px,3vw,44px)}
+.pcb-card .project-open{bottom:24px}
+.preview-control{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff70;border-radius:50%;color:#fff;background:#101516db;z-index:1}
+.preview-control[hidden]{display:none}
+.preview-control:hover,.preview-control:focus-visible{background:#141818;border-color:#fff}
+.preview-control span{width:0;height:0;border-block:6px solid transparent;border-left:9px solid currentColor;margin-left:3px}
+.preview-control.playing span{width:10px;height:12px;margin:0;border:0;border-inline:3px solid currentColor}
+.project-lead{display:grid;grid-template-columns:1fr minmax(255px,.8fr);align-items:center;gap:clamp(25px,5vw,90px);padding:24px var(--pad) 42px}
+.project-lead .project-intro,.project-lead .project-cover{padding:0}
+.project-lead .project-cover{display:grid;place-items:center;background:#12191a;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.project-lead .project-cover video{width:100%;height:clamp(320px,53vh,560px);object-fit:contain;background:transparent}
+.chaser-project .project-overview{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.project-demo{margin:0 var(--pad) 60px;padding:28px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr minmax(220px,.65fr);align-items:center;gap:clamp(25px,6vw,90px)}
+.project-demo h3{font-size:clamp(24px,3vw,40px);font-weight:700;letter-spacing:-.035em;margin-bottom:14px}
+.project-demo p{color:var(--muted);line-height:1.8;max-width:48ch}
+.project-demo video{display:block;justify-self:center;width:auto;max-width:100%;height:auto;max-height:440px;border-radius:5px;background:#12191a}
+.chaser-project .project-gallery>h3{border:0;padding-top:0}
+@media(max-width:700px){
+ .pcb-tile{grid-column:1/-1}
+ .pcb-frame{flex:none;min-height:0;height:clamp(290px,90vw,410px)}
+ .project-lead{grid-template-columns:minmax(0,1fr);gap:25px;padding:30px var(--pad)}
+ .project-lead .project-cover video{height:auto;max-height:68svh;aspect-ratio:4/5}
+ .chaser-project .project-overview,.project-demo{grid-template-columns:minmax(0,1fr)}
+ .project-demo{margin-bottom:38px;gap:20px}
+ .project-demo video{max-height:60svh}
+}

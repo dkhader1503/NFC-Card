@@ -77,6 +77,7 @@ window.PORTFOLIO_PROJECTS = [
     role: "Part modelling, assembly joints, technical drawings and animation from a supplied Unit 10 CAD coursework brief.",
     tools: ["Autodesk Inventor", "Lofted geometry", "Assembly joints", "Technical drawings", "CAD animation"],
     cover: "assets/turbine.webp",
+    coverVideo: { src: "assets/turbine-presentation.mp4", poster: "assets/turbine-render.webp", label: "Wind turbine CAD presentation" },
     sections: [
       {
         heading: "Building the model",
@@ -110,34 +111,43 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "electronics",
     title: "LED LOVE",
-    category: "Electronics",
-    status: "PCB designed · awaiting manufacture",
-    summary: "A personal electronics project developed from an individual-component prototype into a two-layer KiCad PCB, designed for a 22-step light sequence with adjustable speed.",
-    role: "Circuit prototyping, KiCad component placement, two-layer track routing and 3D board review. Supporting electrical work includes a home cable-containment proposal.",
-    tools: ["KiCad", "PCB layout", "Two-layer routing", "Circuit prototyping", "TLC555 timing", "3D board review"],
-    cover: "assets/pcb-render.webp",
+    category: "Independent electronics project",
+    status: "Built and tested",
+    summary: "A single red light travels around a heart made from 22 LEDs. I started it as a gift for my girlfriend, then turned the prototype into a battery-powered board with an adjustable chase speed.",
+    role: "I designed the PCB in KiCad, ordered the bare board from JLCPCB, hand-soldered the through-hole components and tested the finished sequence.",
+    tools: ["KiCad", "Two-layer PCB routing", "Through-hole soldering", "Digital logic"],
+    cover: "assets/led-chaser-working.webp",
+    coverVideo: { src: "assets/led-chaser-cover.mp4", poster: "assets/led-chaser-cover.webp", label: "One red LED at a time lights up around the heart on the finished board", preview: true },
+    demo: {
+      heading: "Adjusting the chase speed",
+      body: "The blue trimmer on the front sets how long each LED stays lit. In this clip I turn it while the board is running so you can see the pace change.",
+      src: "assets/led-chaser-speed.mp4", poster: "assets/led-chaser-speed.webp", label: "Close-up of the running board as I adjust the blue speed trimmer"
+    },
     sections: [
       {
-        heading: "From a personal gift to a design project",
-        body: "I started the heart-shaped LED chaser as a gift for my girlfriend and a way to learn more about electronics. I prototyped it from individual components using NE555 timers and CD4017 decade counters. Building the prototype made me think about where each LED and resistor would sit on a board of my own, so I took the heart shape into KiCad."
+        heading: "From loose components to a PCB",
+        body: "My first prototype used an NE555 timer and two CD4017 counters. When I moved the design into KiCad, I placed the 22 LEDs in a heart first, then fitted a current-limiting resistor beside each one. I routed the tracks across two copper layers and checked the component positions in the 3D view before ordering the board."
       },
       {
-        heading: "A two-layer board built around the LEDs",
-        body: "I designed the PCB for a single light to travel around the heart, from D1 to D22 and back to D1. The LED positions were my starting point. Once the outline looked right, I placed a current-limiting resistor beside each LED and routed the copper tracks back to the control chips. KiCad's 3D view let me review the component positions on the board."
+        heading: "How the light moves",
+        body: "On the finished board, a TLC555 timer sends pulses to a binary counter. Three decoders use the count to select the next LED. After D22, the light returns to D1. Turning the trimmer changes the interval between pulses, so I can vary the speed without changing the sequence."
       },
       {
-        heading: "How the heart lights up",
-        body: "The PCB design uses a TLC555 timer to set the pace. Each pulse advances a binary counter, and three decoders select the LED for that step. The speed trimmer changes the interval between pulses. I placed the trimmer and reset button along the bottom edge so I could reach them without covering the display."
+        heading: "Populating the board",
+        body: "JLCPCB made the bare board from my layout. I soldered the resistors and chip sockets, then fitted the LEDs and remaining components. With the soldering finished, I seated the six chips in their sockets."
       },
       {
-        heading: "The next step is to make the board",
-        body: "The PCB is designed and reviewed in KiCad. My next step is to order it from a manufacturer, assemble the components and test the sequence. The layout and 3D images show the digital design; the board has not yet been manufactured, assembled or tested."
+        heading: "Powering it up",
+        body: "I superglued the battery holder to the back and soldered its leads to the board. With the batteries fitted, I watched the light travel around the heart, repeat the sequence and change pace as I turned the trimmer."
       }
     ],
     gallery: [
-      { src: "assets/pcb-render.webp", alt: "KiCad 3D render of the proposed LED chaser PCB with red LEDs arranged in a heart and controls along the lower edge", caption: "A 3D board review in KiCad, before manufacture and assembly." },
-      { src: "assets/pcb-layout.webp", alt: "Two-layer KiCad PCB layout for a heart-shaped 22-step LED chaser, showing component placement and routed copper tracks", caption: "The routed two-layer PCB layout, designed for a D1 to D22 light sequence." },
-      { src: "assets/electronics.webp", alt: "The original heart-shaped LED chaser prototype held above a workbench during assembly", caption: "The individual-component prototype that led to the PCB design." }
+      { src: "assets/led-chaser-assembly.webp", alt: "Partly assembled green PCB with six empty chip sockets, resistors and unfilled LED positions", caption: "Midway through soldering. The six chip sockets and resistors are in place, and the circular LED footprints are still empty." },
+      { src: "assets/led-chaser-battery.webp", alt: "Back of the soldered PCB with a black battery holder and red and black leads", caption: "I fixed the battery holder to the back with superglue and soldered its two leads to the power pads." },
+      { src: "assets/led-chaser-working.webp", alt: "Front of the finished board with a red LED lit on the right-hand side of the heart", caption: "The finished board on battery power. The lit LED captures one step of the repeating chase." },
+      { src: "assets/electronics.webp", alt: "The original hand-built heart-shaped LED prototype held above a workbench", caption: "The original prototype, before I designed a printed circuit board." },
+      { src: "assets/pcb-layout.webp", alt: "KiCad layout with the heart-shaped LED positions and routed copper tracks", caption: "The two-layer layout I sent for manufacture." },
+      { src: "assets/pcb-render.webp", alt: "KiCad 3D view of the board with 22 red LEDs arranged in a heart", caption: "The KiCad render I used to check the component layout before ordering." }
     ],
     facts: []
   },

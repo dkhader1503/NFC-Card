@@ -4,23 +4,56 @@ const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const projects=window.PORTFOLIO_PROJECTS||[];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const reduced=motionPreference.matches;
 let paused=false;
-const turbinePreview=$('.turbine-preview');
-let previewVisible=false;
-function updateTurbinePreview(){
- if(previewVisible && !paused && !reduced && !document.hidden && !document.querySelector('dialog[open]')){
-  turbinePreview.playbackRate=2;
-  turbinePreview.play().catch(()=>{});
- }else turbinePreview.pause();
+const previews=$$('[data-project-preview]');
+const visiblePreviews=new Set();
+const ledPreview=$('#led-cover-preview');
+const previewControl=$('.preview-control');
+let ledPlayback=null;
+
+function updatePreviews(){
+ const pageVisible=!document.hidden && !document.querySelector('dialog[open]');
+ for(const video of previews){
+  const enabled=video===ledPreview && ledPlayback!==null ? ledPlayback : !motionPreference.matches;
+  if(visiblePreviews.has(video) && pageVisible && enabled && !paused){
+   video.playbackRate=Number(video.dataset.playbackRate||1);
+   if(video.paused)video.play().catch(()=>{});
+  }else video.pause();
+ }
 }
-new IntersectionObserver(([entry])=>{
- previewVisible=entry.isIntersecting;
- updateTurbinePreview();
-}).observe(turbinePreview);
-document.querySelectorAll('dialog').forEach(dialog=>new MutationObserver(updateTurbinePreview).observe(dialog,{attributes:true,attributeFilter:['open']}));
-document.addEventListener('visibilitychange',updateTurbinePreview);
-window.addEventListener('ambient-motion-change',updateTurbinePreview);
+function updatePreviewControl(){
+ const playing=!ledPreview.paused;
+ const label=(playing?'Pause':'Play')+' LED chaser cover';
+ previewControl.classList.toggle('playing',playing);
+ previewControl.setAttribute('aria-label',label);
+ previewControl.title=label;
+}
+previewControl.hidden=false;
+previewControl.addEventListener('click',()=>{
+ ledPlayback=ledPreview.paused;
+ updatePreviews();
+});
+ledPreview.addEventListener('play',updatePreviewControl);
+ledPreview.addEventListener('pause',updatePreviewControl);
+if('IntersectionObserver' in window){
+ const previewObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.isIntersecting)visiblePreviews.add(entry.target);
+   else visiblePreviews.delete(entry.target);
+  }
+  updatePreviews();
+ });
+ previews.forEach(video=>previewObserver.observe(video));
+}else{
+ previews.forEach(video=>visiblePreviews.add(video));
+ updatePreviews();
+}
+$$('dialog').forEach(dialog=>new MutationObserver(updatePreviews).observe(dialog,{attributes:true,attributeFilter:['open']}));
+document.addEventListener('visibilitychange',updatePreviews);
+motionPreference.addEventListener('change',()=>{ledPlayback=null;updatePreviews()});
+window.addEventListener('ambient-motion-change',updatePreviews);
 if('IntersectionObserver' in window&&!reduced){
  document.body.classList.add('motion-ready');
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px 25px 0px'});
@@ -105,17 +138,44 @@ document.addEventListener('change', event => {
  slide.alt=title+', '+label+', portfolio page '+page;
  section.querySelector('a').href='assets/Dylan-Khader-Portfolio.pdf#page='+page;
 });
+function projectCover(p){
+ if(!p.coverVideo){
+  const alt=p.coverAlt||p.gallery.find(item=>item.src===p.cover)?.alt||p.title;
+  return '<div class="project-cover"><img src="'+esc(p.cover)+'" alt="'+esc(alt)+'"></div>';
+ }
+ const video=p.coverVideo;
+ const playback=video.preview?' preload="none" muted loop data-detail-preview':' preload="metadata"';
+ return '<div class="project-cover"><video controls playsinline'+playback+' poster="'+esc(video.poster)+'" aria-label="'+esc(video.label)+'" src="'+esc(video.src)+'"></video></div>';
+}
+function projectDemo(demo){
+ if(!demo)return '';
+ return '<figure class="project-demo"><figcaption><h3>'+esc(demo.heading)+'</h3><p>'+esc(demo.body)+'</p></figcaption><video controls playsinline muted preload="none" poster="'+esc(demo.poster)+'" aria-label="'+esc(demo.label)+'" src="'+esc(demo.src)+'"></video></figure>';
+}
+function pauseProjectVideos(){
+ $$('video',projectDialog).forEach(video=>video.pause());
+}
+projectDialog.addEventListener('play',event=>{
+ if(event.target.tagName==='VIDEO'){
+  $$('video',projectDialog).forEach(video=>{if(video!==event.target)video.pause()});
+ }
+},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseProjectVideos()});
+motionPreference.addEventListener('change',()=>{if(motionPreference.matches)pauseProjectVideos()});
 function renderProject(p){
+ pauseProjectVideos();
  activeProject=p;
  const order = $$('main [data-project]').map(card => card.dataset.project);
  const next = projects.find(project => project.id === order[(order.indexOf(p.id) + 1) % order.length]);
- $('#project-content').innerHTML=
- '<div class="project-intro"><p class="small-label">'+esc(p.category)+'</p><h2 id="project-title" tabindex="-1">'+esc(p.title)+'</h2><p class="project-summary">'+esc(p.summary)+'</p><span class="project-status">'+esc(p.status)+'</span></div>'+
- (p.id === 'wind-turbine' ? '<div class="project-cover"><video controls playsinline preload="metadata" poster="assets/turbine-render.webp" aria-label="Wind turbine CAD presentation" src="assets/turbine-presentation.mp4"></video></div>' :
- '<div class="project-cover"><img src="'+esc(p.cover)+'" alt="'+esc(p.coverAlt||p.gallery.find(i=>i.src===p.cover)?.alt||p.title)+'"></div>')+
+ const intro='<div class="project-intro"><p class="small-label">'+esc(p.category)+'</p><h2 id="project-title" tabindex="-1">'+esc(p.title)+'</h2><p class="project-summary">'+esc(p.summary)+'</p><span class="project-status">'+esc(p.status)+'</span></div>';
+ const cover=projectCover(p);
+ const feature=p.coverVideo?.preview;
+ const content=$('#project-content');
+ content.classList.toggle('chaser-project',!!feature);
+ content.innerHTML=
+ (feature?'<div class="project-lead">'+intro+cover+'</div>':intro+cover)+
  '<div class="project-overview"><div><p class="small-label">My contribution</p><p>'+esc(p.role)+'</p></div><div><p class="small-label">Tools & processes</p><ul>'+p.tools.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'+(p.facts.length ? '<div class="project-facts">'+p.facts.map(f=>'<div class="project-fact"><strong>'+esc(f.value)+'</strong><span>'+esc(f.label)+'</span></div>').join('')+'</div>' : '')+'</div>'+
  '<div class="project-story">'+p.sections.map(s=>'<section><h3>'+esc(s.heading)+'</h3><p>'+esc(s.body)+'</p>'+(s.link ? '<a class="underlined" href="'+esc(s.link.href)+'" target="_blank" rel="noopener">'+esc(s.link.label)+'</a>' : '')+'</section>').join('')+'</div>'+
- (p.id==='rc-car'?comparison():'')+
+ (p.id==='rc-car'?comparison():'')+projectDemo(p.demo)+
  '<div class="project-gallery"><h3>A closer look.</h3>'+p.gallery.map((item,index)=>'<figure class="gallery-item"><button data-gallery-index="'+index+'" aria-label="Enlarge image: '+esc(item.alt)+'"><img src="'+esc(item.src)+'" alt="'+esc(item.alt)+'" loading="lazy"></button>'+(item.caption ? '<figcaption>'+esc(item.caption)+'</figcaption>' : '')+'</figure>').join('')+'</div>'+
  (p.id === 'greenpower' ? portfolioPresentation('steering') : p.id === 'wind-turbine' ? portfolioPresentation('turbine') : '')+
  '<button class="project-next" data-project="'+esc(next.id)+'"><span><small>Explore the next project</small><strong>'+esc(next.title)+'</strong></span><span aria-hidden="true">+</span></button>';
@@ -128,12 +188,14 @@ function openProject(id,historyUpdate=true){
  renderProject(p);
  if(menu.open)closeMenu();
  if(fresh){projectDialog.showModal();syncLock()}
+ const detailCover=$('[data-detail-preview]',projectDialog);
+ if(detailCover && !motionPreference.matches && !paused && ledPlayback!==false && !document.hidden)detailCover.play().catch(()=>{});
  if(historyUpdate){if(fresh){history.pushState({portfolioProject:true},'','#project/'+id);historyOwned=true}else history.replaceState({portfolioProject:true},'','#project/'+id)}
  requestAnimationFrame(()=>$('#project-title').focus({preventScroll:true}))
 }
 function closeProject(historyUpdate=true){
  if(lightbox.open)lightbox.close();
- projectDialog.querySelector('video')?.pause();
+ pauseProjectVideos();
  projectDialog.close();syncLock();
  if(historyUpdate&&location.hash.startsWith('#project/')){
   if(historyOwned){history.back()}else history.replaceState(null,'',location.pathname+location.search+(returnHash||'#work'))
@@ -143,7 +205,7 @@ function closeProject(historyUpdate=true){
 }
 document.addEventListener('click',e=>{
  const trigger=e.target.closest('[data-project]');if(trigger){e.preventDefault();openProject(trigger.dataset.project)}
- const galleryTrigger=e.target.closest('[data-gallery-index]');if(galleryTrigger&&activeProject){galleryFocus=galleryTrigger;imageIndex=Number(galleryTrigger.dataset.galleryIndex);showImage();lightbox.showModal()}
+ const galleryTrigger=e.target.closest('[data-gallery-index]');if(galleryTrigger&&activeProject){galleryFocus=galleryTrigger;imageIndex=Number(galleryTrigger.dataset.galleryIndex);pauseProjectVideos();showImage();lightbox.showModal()}
  const tab=e.target.closest('[data-stage]');if(tab)changeStage(tab.dataset.stage)
 });
 document.addEventListener('keydown',e=>{

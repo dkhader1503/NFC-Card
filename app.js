@@ -138,6 +138,12 @@ document.addEventListener('change', event => {
  slide.alt=title+', '+label+', portfolio page '+page;
  section.querySelector('a').href='assets/Dylan-Khader-Portfolio.pdf#page='+page;
 });
+function projectVideoSources(clip){
+ const hdr=clip.hdrSrc
+  ? '<source src="'+esc(clip.hdrSrc)+'" media="(dynamic-range: high)" type="video/mp4; codecs=&quot;hvc1.2.4.L93.90&quot;">'
+  : '';
+ return hdr+'<source src="'+esc(clip.src)+'" type="video/mp4">';
+}
 function projectCover(p){
  if(!p.coverVideo){
   const alt=p.coverAlt||p.gallery.find(item=>item.src===p.cover)?.alt||p.title;
@@ -145,11 +151,11 @@ function projectCover(p){
  }
  const video=p.coverVideo;
  const playback=video.preview?' preload="none" muted loop data-detail-preview':' preload="metadata"';
- return '<div class="project-cover"><video controls playsinline'+playback+' poster="'+esc(video.poster)+'" aria-label="'+esc(video.label)+'" src="'+esc(video.src)+'"></video></div>';
+ return '<div class="project-cover"><video controls playsinline'+playback+' poster="'+esc(video.poster)+'" aria-label="'+esc(video.label)+'">'+projectVideoSources(video)+'</video></div>';
 }
 function projectDemo(demo){
  if(!demo)return '';
- return '<figure class="project-demo"><figcaption><h3>'+esc(demo.heading)+'</h3><p>'+esc(demo.body)+'</p></figcaption><video controls playsinline muted preload="none" poster="'+esc(demo.poster)+'" aria-label="'+esc(demo.label)+'" src="'+esc(demo.src)+'"></video></figure>';
+ return '<figure class="project-demo"><figcaption><h3>'+esc(demo.heading)+'</h3><p>'+esc(demo.body)+'</p></figcaption><video controls playsinline muted preload="none" poster="'+esc(demo.poster)+'" aria-label="'+esc(demo.label)+'">'+projectVideoSources(demo)+'</video></figure>';
 }
 function pauseProjectVideos(){
  $$('video',projectDialog).forEach(video=>video.pause());

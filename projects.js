@@ -117,20 +117,20 @@ window.PORTFOLIO_PROJECTS = [
     role: "I designed the PCB in KiCad, ordered the bare board from JLCPCB, hand-soldered the through-hole components and tested the finished sequence.",
     tools: ["KiCad", "Two-layer PCB routing", "Through-hole soldering", "Digital logic"],
     cover: "assets/led-chaser-working.webp",
-    coverVideo: { src: "assets/led-chaser-cover.mp4", poster: "assets/led-chaser-cover.webp", label: "One red LED at a time lights up around the heart on the finished board", preview: true },
+    coverVideo: { src: "assets/led-chaser-cover.mp4?v=2", hdrSrc: "assets/led-chaser-cover-hdr.mp4", poster: "assets/led-chaser-cover.webp?v=2", label: "One red LED at a time lights up around the heart on the finished board", preview: true },
     demo: {
       heading: "Adjusting the chase speed",
       body: "The blue trimmer on the front sets how long each LED stays lit. In this clip I turn it while the board is running so you can see the pace change.",
-      src: "assets/led-chaser-speed.mp4", poster: "assets/led-chaser-speed.webp", label: "Close-up of the running board as I adjust the blue speed trimmer"
+      src: "assets/led-chaser-speed.mp4?v=2", hdrSrc: "assets/led-chaser-speed-hdr.mp4", poster: "assets/led-chaser-speed.webp?v=2", label: "Close-up of the running board as I adjust the blue speed trimmer"
     },
     sections: [
       {
         heading: "From loose components to a PCB",
-        body: "My first prototype used an NE555 timer and two CD4017 counters. When I moved the design into KiCad, I placed the 22 LEDs in a heart first, then fitted a current-limiting resistor beside each one. I routed the tracks across two copper layers and checked the component positions in the 3D view before ordering the board."
+        body: "I wired my first version from individual components. One NE555 timer supplied a steady clock as its timing capacitor charged and discharged. Two CD4017B decade counters handled the sequence. Each has ten outputs, and each time it receives a clock pulse its active output moves to the next pin. By wiring the LEDs in order around the heart, I could make the light appear to travel using just three chips.\n\nFor the finished board I wanted exactly 22 steps, with D1 lighting again immediately after D22. One option was a third decade counter and extra wiring to hand the sequence from chip to chip. I chose a binary counter and three decoders so I could assign the LEDs in groups of eight, eight and six, then use the next output to restart the chase. In KiCad I gave each LED its own numbered position and resistor and routed the connections on two copper layers. That fixed the shape of the heart and made it easier to trace an individual LED back to its driver."
       },
       {
         heading: "How the light moves",
-        body: "On the finished board, a TLC555 timer sends pulses to a binary counter. Three decoders use the count to select the next LED. After D22, the light returns to D1. Turning the trimmer changes the interval between pulses, so I can vary the speed without changing the sequence."
+        body: "Turning the blue trimmer changes how quickly the TLC555 timer pulses. Each pulse advances the 74HC393 binary counter. Count 0 lights D1 and count 21 lights D22. At count 22 the last decoder triggers the reset circuit. A 74HC14 Schmitt trigger shapes the reset pulse so the counter clears and D1 lights again. I put the trimmer and reset button along the bottom edge so I can reach them while watching the LEDs."
       },
       {
         heading: "Populating the board",

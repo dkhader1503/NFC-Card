@@ -28,11 +28,11 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     gallery: [
-      { src: "assets/rc-v2.webp", alt: "Dylan's second RC car build with its adapted black body fitted and headlights illuminated", caption: "V2 with the adapted body fitted and headlights on." },
-      { src: "assets/rc-cad.webp", alt: "Autodesk Inventor model of the RC car chassis, drive and steering layout", caption: "My chassis and mechanical layout in Autodesk Inventor." },
-      { src: "assets/rc-v1.webp", alt: "The first assembled RC car build with exposed wiring and components", caption: "The first physical build, before the fit and guidance refinements." },
-      { src: "assets/rc-steering.webp", alt: "Top view of the revised RC car steering mechanism in CAD", caption: "Revised rack-and-pinion steering, with attention to clearance and guidance." },
-      { src: "assets/rc-drive.webp", alt: "Close-up photograph of the second RC car's motor, belt, pulleys and horn", caption: "The assembled drivetrain and horn: CAD decisions becoming physical details." }
+      { src: "assets/rc-v2.webp", width: 1600, height: 738, alt: "Dylan's second RC car build with its adapted black body fitted and headlights illuminated", caption: "V2 with the adapted body fitted and headlights on." },
+      { src: "assets/rc-cad.webp", width: 1600, height: 832, alt: "Autodesk Inventor model of the RC car chassis, drive and steering layout", caption: "My chassis and mechanical layout in Autodesk Inventor." },
+      { src: "assets/rc-v1.webp", width: 1380, height: 637, alt: "The first assembled RC car build with exposed wiring and components", caption: "The first physical build, before the fit and guidance refinements." },
+      { src: "assets/rc-steering.webp", width: 1600, height: 832, alt: "Top view of the revised RC car steering mechanism in CAD", caption: "Revised rack-and-pinion steering, with attention to clearance and guidance." },
+      { src: "assets/rc-drive.webp", width: 1800, height: 831, alt: "Close-up photograph of the second RC car's motor, belt, pulleys and horn", caption: "The assembled drivetrain and horn: CAD decisions becoming physical details." }
     ],
     facts: []
   },
@@ -60,11 +60,11 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     gallery: [
-      { src: "assets/greenpower.webp", alt: "Rendered CAD view of the angled Greenpower steering-wheel concept with grips and controls", caption: "The assembled steering-wheel concept with angled grips and controls." },
-      { src: "assets/greenpower-sketch.webp", alt: "Annotated hand drawing of the Greenpower steering-wheel concept", caption: "Early drawing work exploring the shape and arrangement of the controls." },
-      { src: "assets/greenpower-front.webp", alt: "Front CAD view of the completed Greenpower steering-wheel concept", caption: "Front view showing the relationship between the grips, frame and control housings." },
-      { src: "assets/accelerator.webp", alt: "CAD model of a clamp-on accelerator button housing", caption: "The separate clamp-on accelerator housing." },
-      { src: "assets/greenpower-drawing.webp", alt: "Exploded engineering drawing of the Greenpower steering-wheel assembly" }
+      { src: "assets/greenpower.webp", width: 1600, height: 1114, alt: "Rendered CAD view of the angled Greenpower steering-wheel concept with grips and controls", caption: "The assembled steering-wheel concept with angled grips and controls." },
+      { src: "assets/greenpower-sketch.webp", width: 1651, height: 1173, alt: "Annotated hand drawing of the Greenpower steering-wheel concept", caption: "Early drawing work exploring the shape and arrangement of the controls." },
+      { src: "assets/greenpower-front.webp", width: 1800, height: 936, alt: "Front CAD view of the completed Greenpower steering-wheel concept", caption: "Front view showing the relationship between the grips, frame and control housings." },
+      { src: "assets/accelerator.webp", width: 1600, height: 1266, alt: "CAD model of a clamp-on accelerator button housing", caption: "The separate clamp-on accelerator housing." },
+      { src: "assets/greenpower-drawing.webp", width: 1800, height: 1274, alt: "Exploded engineering drawing of the Greenpower steering-wheel assembly" }
     ],
     facts: []
   },
@@ -97,10 +97,10 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     gallery: [
-      { src: "assets/turbine.webp", alt: "Exploded wind turbine CAD assembly with its components separated against a dark background", caption: "A frame from my exploded assembly animation." },
-      { src: "assets/turbine-render.webp", alt: "The wind turbine CAD model presented in an Alpine landscape", caption: "The digital turbine presented in an Alpine scene for rotor animation." },
-      { src: "assets/turbine-drawing.webp", alt: "Wind turbine assembly drawing with orthographic, sectional and detail views", caption: "The assembly sheet brings together the overall form and connection details." },
-      { src: "assets/turbine-blade.webp", alt: "Dimensioned engineering drawing of the wind turbine's curved blade", caption: "A component drawing documenting the lofted blade geometry." }
+      { src: "assets/turbine.webp", width: 1800, height: 884, alt: "Exploded wind turbine CAD assembly with its components separated against a dark background", caption: "A frame from my exploded assembly animation." },
+      { src: "assets/turbine-render.webp", width: 1049, height: 414, alt: "The wind turbine CAD model presented in an Alpine landscape", caption: "The digital turbine presented in an Alpine scene for rotor animation." },
+      { src: "assets/turbine-drawing.webp", width: 1399, height: 987, alt: "Wind turbine assembly drawing with orthographic, sectional and detail views", caption: "The assembly sheet brings together the overall form and connection details." },
+      { src: "assets/turbine-blade.webp", width: 1800, height: 1269, alt: "Dimensioned engineering drawing of the wind turbine's curved blade", caption: "A component drawing documenting the lofted blade geometry." }
     ],
     facts: [
       { value: "Unit 10", label: "CAD coursework" },
@@ -142,12 +142,12 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     gallery: [
-      { src: "assets/led-chaser-assembly.webp", alt: "Partly assembled green PCB with six empty chip sockets, resistors and unfilled LED positions", caption: "Midway through soldering. The six chip sockets and resistors are in place, and the circular LED footprints are still empty." },
-      { src: "assets/led-chaser-battery.webp", alt: "Back of the soldered PCB with a black battery holder and red and black leads", caption: "I fixed the battery holder to the back with superglue and soldered its two leads to the power pads." },
-      { src: "assets/led-chaser-working.webp", alt: "Front of the finished board with a red LED lit on the right-hand side of the heart", caption: "The finished board on battery power. The lit LED captures one step of the repeating chase." },
-      { src: "assets/electronics.webp", alt: "The original hand-built heart-shaped LED prototype held above a workbench", caption: "The original prototype, before I designed a printed circuit board." },
-      { src: "assets/pcb-layout.webp", alt: "KiCad layout with the heart-shaped LED positions and routed copper tracks", caption: "The two-layer layout I sent for manufacture." },
-      { src: "assets/pcb-render.webp", alt: "KiCad 3D view of the board with 22 red LEDs arranged in a heart", caption: "The KiCad render I used to check the component layout before ordering." }
+      { src: "assets/led-chaser-assembly.webp", width: 788, height: 1010, alt: "Partly assembled green PCB with six empty chip sockets, resistors and unfilled LED positions", caption: "Midway through soldering. The six chip sockets and resistors are in place, and the circular LED footprints are still empty." },
+      { src: "assets/led-chaser-battery.webp", width: 741, height: 890, alt: "Back of the soldered PCB with a black battery holder and red and black leads", caption: "I fixed the battery holder to the back with superglue and soldered its two leads to the power pads." },
+      { src: "assets/led-chaser-working.webp", width: 858, height: 1098, alt: "Front of the finished board with a red LED lit on the right-hand side of the heart", caption: "The finished board on battery power. The lit LED captures one step of the repeating chase." },
+      { src: "assets/electronics.webp", width: 1379, height: 636, alt: "The original hand-built heart-shaped LED prototype held above a workbench", caption: "The original prototype, before I designed a printed circuit board." },
+      { src: "assets/pcb-layout.webp", width: 1076, height: 1328, alt: "KiCad layout with the heart-shaped LED positions and routed copper tracks", caption: "The two-layer layout I sent for manufacture." },
+      { src: "assets/pcb-render.webp", width: 966, height: 1131, alt: "KiCad 3D view of the board with 22 red LEDs arranged in a heart", caption: "The KiCad render I used to check the component layout before ordering." }
     ],
     facts: []
   },
@@ -171,8 +171,8 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     gallery: [
-      { src: "assets/installation.webp", alt: "Completed electrical installation assessment with conduit, accessories and a consumer unit mounted on a training wall", caption: "My final practical installation assessment at Hull College." },
-      { src: "assets/consumer-unit.webp", alt: "Close-up of conductor routing inside the consumer unit from Dylan's practical electrical assessment", caption: "A closer look at conductor routing and arrangement in the consumer unit." }
+      { src: "assets/installation.webp", width: 1600, height: 738, alt: "Completed electrical installation assessment with conduit, accessories and a consumer unit mounted on a training wall", caption: "My final practical installation assessment at Hull College." },
+      { src: "assets/consumer-unit.webp", width: 1036, height: 1800, alt: "Close-up of conductor routing inside the consumer unit from Dylan's practical electrical assessment", caption: "A closer look at conductor routing and arrangement in the consumer unit." }
     ],
     facts: []
   }

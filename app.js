@@ -167,6 +167,21 @@ projectDialog.addEventListener('play',event=>{
 },true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseProjectVideos()});
 motionPreference.addEventListener('change',()=>{if(motionPreference.matches)pauseProjectVideos()});
+function projectGallery(items){
+ const rows=[];
+ for(let first=0;first<items.length;first+=2){
+  const figures=items.slice(first,first+2).map((item,offset)=>{
+   const size=item.width && item.height ? ' width="'+item.width+'" height="'+item.height+'"' : '';
+   const ratio=size?item.width/item.height:1;
+   const image='<img src="'+esc(item.src)+'" alt="'+esc(item.alt)+'"'+size+' loading="lazy">';
+   const button='<button data-gallery-index="'+(first+offset)+'" aria-label="Enlarge image: '+esc(item.alt)+'">'+image+'</button>';
+   const caption=item.caption?'<figcaption>'+esc(item.caption)+'</figcaption>':'';
+   return '<figure class="gallery-item" style="--photo-ratio:'+ratio+'">'+button+caption+'</figure>';
+  });
+  rows.push('<div class="gallery-row">'+figures.join('')+'</div>');
+ }
+ return '<div class="project-gallery"><h3>A closer look.</h3>'+rows.join('')+'</div>';
+}
 function renderProject(p){
  pauseProjectVideos();
  activeProject=p;
@@ -182,7 +197,7 @@ function renderProject(p){
  '<div class="project-overview"><div><p class="small-label">My contribution</p><p>'+esc(p.role)+'</p></div><div><p class="small-label">Tools & processes</p><ul>'+p.tools.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'+(p.facts.length ? '<div class="project-facts">'+p.facts.map(f=>'<div class="project-fact"><strong>'+esc(f.value)+'</strong><span>'+esc(f.label)+'</span></div>').join('')+'</div>' : '')+'</div>'+
  '<div class="project-story">'+p.sections.map(s=>'<section><h3>'+esc(s.heading)+'</h3><p>'+esc(s.body)+'</p>'+(s.link ? '<a class="underlined" href="'+esc(s.link.href)+'" target="_blank" rel="noopener">'+esc(s.link.label)+'</a>' : '')+'</section>').join('')+'</div>'+
  (p.id==='rc-car'?comparison():'')+projectDemo(p.demo)+
- '<div class="project-gallery"><h3>A closer look.</h3>'+p.gallery.map((item,index)=>'<figure class="gallery-item"><button data-gallery-index="'+index+'" aria-label="Enlarge image: '+esc(item.alt)+'"><img src="'+esc(item.src)+'" alt="'+esc(item.alt)+'" loading="lazy"></button>'+(item.caption ? '<figcaption>'+esc(item.caption)+'</figcaption>' : '')+'</figure>').join('')+'</div>'+
+ projectGallery(p.gallery)+
  (p.id === 'greenpower' ? portfolioPresentation('steering') : p.id === 'wind-turbine' ? portfolioPresentation('turbine') : '')+
  '<button class="project-next" data-project="'+esc(next.id)+'"><span><small>Explore the next project</small><strong>'+esc(next.title)+'</strong></span><span aria-hidden="true">+</span></button>';
  projectDialog.scrollTop=0;

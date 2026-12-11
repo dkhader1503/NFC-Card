@@ -118,15 +118,15 @@ function changeStage(key,focus=false){
  $$('.stage-tabs button').forEach(tab=>{const selected=tab.dataset.stage===key;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;if(selected&&focus)tab.focus()});
  $('#stage-image').src=stage.src;$('#stage-image').alt=stage.alt;$('#stage-text').textContent=stage.text;$('#stage-panel').setAttribute('aria-labelledby','tab-'+key)
 }
-const steeringPages = [[10,'Project overview'],[16,'Concept development'],[17,'Frame design'],[18,'Wheel assembly'],[19,'Accelerator design'],[20,'Engineering drawings']];
+const steeringPages = [[10,'Project overview'],[17,'Concept development'],[18,'Frame design'],[19,'Wheel assembly'],[20,'Accelerator design'],[21,'Engineering drawings']];
 const portfolios = {
  steering: {title: 'Steering wheel', pages: steeringPages},
- turbine: {title: 'Wind turbine', pages: [[8,'Project overview'],[9,'Technical drawing set'],[21,'Assembly presentation'],[22,'Mast and platform'],[23,'Component drawings'],[24,'Blade and assembly'],[25,'Connection details']]}
+ turbine: {title: 'Wind turbine', pages: [[8,'Project overview'],[9,'Technical drawing set'],[22,'Assembly presentation'],[23,'Mast and platform'],[24,'Component drawings'],[25,'Blade and assembly'],[26,'Connection details']]}
 };
 function portfolioPresentation(key){
  const {title,pages}=portfolios[key], [page,label]=pages[0];
  const options=pages.map(([number,name])=>'<option value="'+number+'">'+number+' &middot; '+name+'</option>').join('');
- return '<section class="steering-presentation"><h3>'+title+' portfolio</h3><label>Select a portfolio page <select data-portfolio="'+key+'">'+options+'</select></label><img src="assets/'+key+'-page-'+page+'.webp" loading="lazy" alt="'+title+', '+label+', portfolio page '+page+'"><a class="underlined" href="assets/Dylan-Khader-Portfolio.pdf#page='+page+'" target="_blank" rel="noopener">Open this page in the portfolio (PDF)</a></section>';
+ return '<section class="steering-presentation"><h3>'+title+' portfolio</h3><label>Select a portfolio page <select data-portfolio="'+key+'">'+options+'</select></label><img src="assets/'+key+'-page-'+page+'.webp?v=a4b72527" loading="lazy" alt="'+title+', '+label+', portfolio page '+page+'"><a class="underlined" href="assets/Dylan-Khader-Portfolio.pdf?v=a4b72527#page='+page+'" target="_blank" rel="noopener">Open this page in the portfolio (PDF)</a></section>';
 }
 document.addEventListener('change', event => {
  const select=event.target;
@@ -134,9 +134,9 @@ document.addEventListener('change', event => {
  const key=select.dataset.portfolio, page=Number(select.value);
  const {title,pages}=portfolios[key], label=pages.find(entry=>entry[0]===page)[1];
  const section=select.closest('section'), slide=section.querySelector('img');
- slide.src='assets/'+key+'-page-'+page+'.webp';
+ slide.src='assets/'+key+'-page-'+page+'.webp?v=a4b72527';
  slide.alt=title+', '+label+', portfolio page '+page;
- section.querySelector('a').href='assets/Dylan-Khader-Portfolio.pdf#page='+page;
+ section.querySelector('a').href='assets/Dylan-Khader-Portfolio.pdf?v=a4b72527#page='+page;
 });
 function projectVideoSources(clip){
  const hdr=clip.hdrSrc
